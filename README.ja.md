@@ -1,4 +1,4 @@
-[English](README.md) | [简体中文](README.zh-CN.md) | 日本語 · [![skills.sh](https://img.shields.io/badge/skills.sh-slide--deck--skill-blue)](https://skills.sh/sagox/slide-deck-skill) [![CI](https://github.com/sagox/slide-deck-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/sagox/slide-deck-skill/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[English](README.md) | [简体中文](README.zh-CN.md) | 日本語 · [![skills.sh](https://img.shields.io/badge/skills.sh-slide--deck--skill-blue)](https://skills.sh/sagox/slide-deck-skill/slide-deck-skill) [![CI](https://github.com/sagox/slide-deck-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/sagox/slide-deck-skill/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 # slide-deck-skill
 
