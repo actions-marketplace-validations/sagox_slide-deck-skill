@@ -126,7 +126,7 @@ slide-deck-skill completion bash
 ## Four Surfaces, One Pure-Rust `std` Core
 
 1. **Native CLI (`slide-deck-skill`)**: 566 KB stripped binary compiled offline with zero third-party crates.
-2. **Strict-CSP WASM Studio ([GitHub Pages](https://sagox.github.io/slide-deck-skill/))**: Runs in browser RAM (`connect-src 'none'`, zero uploads) with live 12-theme preview, real-time 0–100 deck audit, 1-click `deck.html` / `.svg` export, and `#deck=` URL sharing.
+2. **Strict-CSP WASM Studio ([GitHub Pages](https://sagox.github.io/slide-deck-skill/))**: Runs in browser RAM (`connect-src 'self'`, zero uploads) with live 12-theme preview, real-time 0–100 deck audit, 1-click `deck.html` / `.svg` export, and `#deck=` URL sharing.
 3. **Dual-Framed MCP Server (`slide-deck-skill mcp`)**: Supports both `Content-Length` and newline-delimited JSON-RPC 2.0 over stdio, packaged for Claude Code (`.claude-plugin/plugin.json`), Codex (`.codex-plugin/plugin.json`), Cursor (`.cursor-plugin/plugin.json`), and Antigravity (`mcp_config.json`, `.agents/skills/`).
    ```json
    {

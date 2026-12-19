@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; object-src 'none'; connect-src 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; object-src 'none'; connect-src 'self';" />
   <title>slide-deck-skill — Zero-Upload 12-Theme Markdown Slide Studio</title>
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -45,7 +45,7 @@
     <section class="editor-pane">
       <div class="pane-head">
         <h2>Markdown Slides (separated by <code>---</code>, notes after <code>???</code>)</h2>
-        <span class="hint">100% local in browser RAM · connect-src 'none'</span>
+        <span class="hint">100% local in browser RAM · connect-src 'self'</span>
       </div>
       <textarea id="deck-input" spellcheck="false"></textarea>
       <div class="audit-card" id="audit-card">
