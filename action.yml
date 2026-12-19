@@ -1,0 +1,105 @@
+name: "Slide Deck Audit & Build Gate"
+description: "Audit Markdown slide decks (0-100) and compile offline 12-theme HTML5 presentations in CI."
+author: "sagox"
+branding:
+  icon: "layers"
+  color: "blue"
+
+inputs:
+  path:
+    description: "Path to Markdown slide deck (e.g. deck.md)"
+    required: false
+    default: "deck.md"
+  theme:
+    description: "One of the 12 curated themes (obsidian, swiss, editorial, terminal, etc.)"
+    required: false
+    default: "obsidian"
+  out:
+    description: "Optional output path for compiled single-file HTML deck"
+    required: false
+    default: "deck.html"
+  min-score:
+    description: "Minimum passing deck audit score (0-100)"
+    required: false
+    default: "80"
+  strict:
+    description: "Fail the workflow (exit 2) if score is below min-score"
+    required: false
+    default: "true"
+  version:
+    description: "slide-deck-skill release tag to install (or 'latest' / 'source')"
+    required: false
+    default: "v0.1.0"
+
+outputs:
+  score:
+    description: "Computed deck audit score (0-100)"
+    value: ${{ steps.audit.outputs.score }}
+  html-path:
+    description: "Path to compiled single-file HTML deck"
+    value: ${{ inputs.out }}
+  report-json:
+    description: "Full JSON audit report"
+    value: ${{ steps.audit.outputs.report_json }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Install slide-deck-skill binary
+      shell: bash
+      run: |
+        set -euo pipefail
+        ARCH="$(uname -m)"
+        OS="$(uname -s | tr '[:upper:]' '[:lower:]')"
+        case "${OS}-${ARCH}" in
+          linux-x86_64) TARGET="x86_64-unknown-linux-gnu" ;;
+          linux-aarch64|linux-arm64) TARGET="aarch64-unknown-linux-gnu" ;;
+          darwin-x86_64) TARGET="x86_64-apple-darwin" ;;
+          darwin-arm64) TARGET="aarch64-apple-darwin" ;;
+          *) echo "Unsupported runner ${OS}-${ARCH}" >&2; exit 1 ;;
+        esac
+        TAG="${{ inputs.version }}"
+        if [ "$TAG" = "source" ]; then
+          cargo install --git https://github.com/sagox/slide-deck-skill --bin slide-deck-skill
+          exit 0
+        fi
+        if [ "$TAG" = "latest" ]; then
+          BASE="https://github.com/sagox/slide-deck-skill/releases/latest/download"
+        else
+          BASE="https://github.com/sagox/slide-deck-skill/releases/download/${TAG}"
+        fi
+        TMP_DIR="$(mktemp -d)"
+        ARCHIVE="slide-deck-skill-${TARGET}.tar.gz"
+        if curl -fsSL "${BASE}/${ARCHIVE}" -o "${TMP_DIR}/${ARCHIVE}" && curl -fsSL "${BASE}/sha256sums.txt" -o "${TMP_DIR}/sha256sums.txt"; then
+          (cd "$TMP_DIR" && grep " ${ARCHIVE}$" sha256sums.txt | sha256sum -c -)
+          tar -xzf "${TMP_DIR}/${ARCHIVE}" -C "$TMP_DIR"
+          mkdir -p "$HOME/.local/bin"
+          install -m 0755 "${TMP_DIR}/slide-deck-skill" "$HOME/.local/bin/slide-deck-skill"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+        else
+          cargo install --git https://github.com/sagox/slide-deck-skill --bin slide-deck-skill
+        fi
+
+    - name: Audit and build slide deck
+      id: audit
+      shell: bash
+      run: |
+        set -uo pipefail
+        export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
+        ARGS=("audit" "${{ inputs.path }}" "--format" "json" "--min-score" "${{ inputs.min-score }}")
+        if [ "${{ inputs.strict }}" = "true" ]; then
+          ARGS+=("--strict")
+        fi
+        OUT_JSON="$(mktemp)"
+        RC=0
+        slide-deck-skill "${ARGS[@]}" > "$OUT_JSON" || RC=$?
+        slide-deck-skill audit "${{ inputs.path }}" --format text >> "$GITHUB_STEP_SUMMARY" || true
+        slide-deck-skill build "${{ inputs.path }}" --theme "${{ inputs.theme }}" --out "${{ inputs.out }}" || true
+        SCORE="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["score"])' "$OUT_JSON")"
+        {
+          echo "score=$SCORE"
+          echo "report_json<<__SDS_EOF__"
+          cat "$OUT_JSON"
+          echo "__SDS_EOF__"
+        } >> "$GITHUB_OUTPUT"
+        exit "$RC"

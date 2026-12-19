@@ -1,0 +1,10 @@
+{
+  "name": "slide-deck-skill",
+  "version": "0.1.0",
+  "description": "Zero-dependency Rust Agent Skill, CLI, offline MCP server, and WASM studio turning Markdown into single-file 12-theme HTML/PDF/SVG slide decks.",
+  "author": "sagox",
+  "repository": "https://github.com/sagox/slide-deck-skill",
+  "license": "MIT",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

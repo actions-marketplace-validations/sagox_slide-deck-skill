@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; object-src 'none'; connect-src 'none';" />
+  <title>slide-deck-skill — Zero-Upload 12-Theme Markdown Slide Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">slide-deck-skill</span>
+      <span class="pill" id="wasm-status">Loading Rust-WASM…</span>
+    </div>
+    <div class="actions">
+      <select id="select-template" class="select" aria-label="Starter Template">
+        <option value="tech-talk">Template: Tech Talk</option>
+        <option value="pitch">Template: Startup Pitch</option>
+        <option value="architecture">Template: Architecture RFC</option>
+        <option value="demo">Template: Live Showcase</option>
+      </select>
+      <select id="select-theme" class="select" aria-label="Deck Theme">
+        <option value="obsidian">Theme: Obsidian Dark</option>
+        <option value="swiss">Theme: Swiss Grid</option>
+        <option value="editorial">Theme: Editorial Serif</option>
+        <option value="terminal">Theme: Terminal Mono</option>
+        <option value="blueprint">Theme: Neon Blueprint</option>
+        <option value="paper">Theme: Paper Warm</option>
+        <option value="bauhaus">Theme: Bauhaus Accent</option>
+        <option value="slate">Theme: Minimalist Slate</option>
+        <option value="executive">Theme: Executive Navy</option>
+        <option value="terracotta">Theme: Warm Terracotta</option>
+        <option value="nordic">Theme: Nordic Frost</option>
+        <option value="contrast">Theme: High-Contrast Mono</option>
+      </select>
+      <button id="btn-view-mode" class="btn secondary" type="button">View: Single Slide</button>
+      <button id="btn-share" class="btn secondary" type="button" title="Copy #deck= URL fragment (zero server calls)">Copy #deck= URL</button>
+      <button id="btn-open-deck" class="btn primary" type="button">Open Interactive Deck</button>
+      <a class="btn ghost" href="https://github.com/sagox/slide-deck-skill" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="editor-pane">
+      <div class="pane-head">
+        <h2>Markdown Slides (separated by <code>---</code>, notes after <code>???</code>)</h2>
+        <span class="hint">100% local in browser RAM · connect-src 'none'</span>
+      </div>
+      <textarea id="deck-input" spellcheck="false"></textarea>
+      <div class="audit-card" id="audit-card">
+        <div class="audit-head">
+          <strong id="audit-summary">Waiting for WASM…</strong>
+          <span class="score-badge" id="audit-score">—/100</span>
+        </div>
+        <div class="audit-list" id="audit-findings"></div>
+      </div>
+    </section>
+
+    <section class="preview-pane">
+      <div class="pane-head">
+        <div class="slide-nav">
+          <button id="btn-prev" class="btn secondary" type="button">Prev</button>
+          <span id="slide-counter" class="counter">Slide 1</span>
+          <button id="btn-next" class="btn secondary" type="button">Next</button>
+        </div>
+        <div class="export-actions">
+          <button id="btn-download-html" class="btn secondary" type="button">Download deck.html</button>
+          <button id="btn-download-svg" class="btn secondary" type="button">Download SVG</button>
+        </div>
+      </div>
+      <div class="svg-stage" id="svg-stage"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

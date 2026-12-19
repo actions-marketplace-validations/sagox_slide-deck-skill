@@ -1,0 +1,6 @@
+/target
+_site
+*.html
+!web/index.html
+*.pdf
+.DS_Store

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "slide-deck-skill": {
+      "command": "slide-deck-skill",
+      "args": ["mcp"]
+    }
+  }
+}

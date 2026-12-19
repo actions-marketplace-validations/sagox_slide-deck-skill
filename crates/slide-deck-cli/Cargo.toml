@@ -1,0 +1,13 @@
+[package]
+name = "slide-deck-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Zero-dependency CLI and offline MCP server for slide-deck-skill"
+
+[[bin]]
+name = "slide-deck-skill"
+path = "src/main.rs"
+
+[dependencies]
+slide-deck-core = { path = "../slide-deck-core" }

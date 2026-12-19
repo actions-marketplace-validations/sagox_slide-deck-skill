@@ -1,0 +1,8 @@
+[package]
+name = "slide-deck-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Zero-dependency Rust engine for Markdown slide decks, 12-theme single-file HTML/PDF output, SVG previews, and deck auditing"
+
+[dependencies]

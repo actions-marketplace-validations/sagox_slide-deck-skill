@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="slide-deck-skill hero banner">
+<rect width="1200" height="400" rx="18" fill="#f8fafc"/>
+<rect x="1" y="1" width="1198" height="398" rx="17" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="48" y="48" width="72" height="6" rx="3" fill="#dc2626"/>
+<text x="134" y="55" fill="#dc2626" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" letter-spacing="1.5">ZERO-DEPENDENCY AGENT SKILL · CLI · WASM · MCP</text>
+<text x="48" y="122" fill="#0f172a" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="54" font-weight="800" letter-spacing="-1">slide-deck-skill</text>
+<text x="48" y="166" fill="#475569" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22">Turn Markdown into single-file 12-theme HTML/PDF decks &amp; 16:9 SVG previews in &lt;2 ms offline.</text>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="600">
+<rect x="48" y="204" width="148" height="34" rx="8" fill="#ffffff" stroke="#cbd5e1"/><text x="122" y="226" text-anchor="middle" fill="#0f172a">0 External Crates</text>
+<rect x="208" y="204" width="136" height="34" rx="8" fill="#ffffff" stroke="#cbd5e1"/><text x="276" y="226" text-anchor="middle" fill="#0f172a">12 Curated Themes</text>
+<rect x="356" y="204" width="142" height="34" rx="8" fill="#ffffff" stroke="#cbd5e1"/><text x="427" y="226" text-anchor="middle" fill="#0f172a">8-Check Auditor</text>
+<rect x="510" y="204" width="146" height="34" rx="8" fill="#ffffff" stroke="#cbd5e1"/><text x="583" y="226" text-anchor="middle" fill="#0f172a">Strict-CSP WASM</text>
+</g>
+<rect x="48" y="276" width="608" height="64" rx="10" fill="#0f172a" stroke="#cbd5e1"/>
+<text x="70" y="304" fill="#dc2626" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="14">$ npx skills add sagox/slide-deck-skill</text>
+<text x="70" y="326" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="14">$ slide-deck-skill build deck.md --theme obsidian --out deck.html</text>
+<g transform="translate(706,48)">
+<rect x="0" y="0" width="446" height="292" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="0" y="0" width="446" height="6" rx="3" fill="#dc2626"/>
+<text x="24" y="34" fill="#dc2626" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700">SINGLE-FILE DECK PREVIEW · #slide=1</text>
+<text x="24" y="70" fill="#0f172a" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="800">Architecture Review</text>
+<rect x="24" y="92" width="190" height="76" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="38" y="118" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">BUILD LATENCY</text>
+<text x="38" y="148" fill="#0f172a" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="800">1.8 ms</text>
+<rect x="230" y="92" width="192" height="76" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="244" y="118" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">AUDIT SCORE</text>
+<text x="244" y="148" fill="#dc2626" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="800">100 / 100</text>
+<rect x="24" y="186" width="398" height="74" rx="8" fill="#0f172a" stroke="#cbd5e1"/>
+<text x="38" y="214" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12">←/→ nav · S speaker notes · G grid · T 12 themes · P PDF</text>
+<text x="38" y="238" fill="#dc2626" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12">Zero CDN · Zero Node · 100% offline HTML5</text>
+</g>
+</svg>

@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+          targets: wasm32-unknown-unknown
+
+      - name: Format & Lint
+        run: |
+          cargo fmt --check
+          cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Run unit & integration tests
+        run: cargo test --workspace
+
+      - name: Build release binary & check size budget (< 2 MB)
+        run: |
+          cargo build --release --bin slide-deck-skill
+          SIZE=$(stat -c%s target/release/slide-deck-skill)
+          echo "Binary size: ${SIZE} bytes"
+          test "$SIZE" -lt 2097152
+
+      - name: Build WASM target & check bundle size (< 300 KB)
+        run: |
+          cargo build -p slide-deck-wasm --target wasm32-unknown-unknown --release
+          WASM_SIZE=$(stat -c%s target/wasm32-unknown-unknown/release/slide_deck_wasm.wasm)
+          echo "WASM size: ${WASM_SIZE} bytes"
+          test "$WASM_SIZE" -lt 307200
+
+      - name: Validate JS, Shell, JSON manifests, action.yml & CLI smoke tests
+        run: |
+          node --check web/app.js
+          sh -n install.sh
+          sh -n bench/run_bench.sh
+          python3 -c 'import re; txt=open("action.yml").read(); d=re.search(r"^description:\s*\"([^\"]+)\"", txt, re.M).group(1); assert len(d) < 125, f"action.yml description too long: {len(d)}"; print("action.yml description len:", len(d))'
+          python3 -c 'import json; [json.load(open(p)) for p in [".claude-plugin/plugin.json",".codex-plugin/plugin.json",".cursor-plugin/plugin.json",".mcp.json","mcp_config.json"]]; print("All JSON manifests valid")'
+          ./target/release/slide-deck-skill themes --format json | grep -q '"obsidian"'
+          ./target/release/slide-deck-skill init "CI Smoke" --template tech-talk --out /tmp/smoke.md
+          ./target/release/slide-deck-skill audit /tmp/smoke.md --format json --strict --min-score 90 | grep -q '"score":100'
+          ./target/release/slide-deck-skill build /tmp/smoke.md --theme swiss --out /tmp/smoke.html
+          grep -q '<!doctype html>' /tmp/smoke.html
+          ./target/release/slide-deck-skill preview /tmp/smoke.md --theme obsidian | grep -q '<svg '

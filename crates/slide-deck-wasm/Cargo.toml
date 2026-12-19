@@ -1,0 +1,12 @@
+[package]
+name = "slide-deck-wasm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Zero-dependency WASM bridge for slide-deck-skill"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+slide-deck-core = { path = "../slide-deck-core" }
