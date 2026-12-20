@@ -2,6 +2,8 @@ EN | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) · [![skills.sh
 
 # slide-deck-skill
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-sagox-slide-deck-skill-a4a2ec17/badge.svg)](https://www.tensorblock.co/mcp/servers/github-sagox-slide-deck-skill-a4a2ec17)
+
 **566 KB zero-dependency Rust Agent Skill, CLI, offline MCP server, and WASM studio turning Markdown into single-file 12-theme HTML/PDF decks and 16:9 SVG previews in 3.09 ms.**
 
 <picture>

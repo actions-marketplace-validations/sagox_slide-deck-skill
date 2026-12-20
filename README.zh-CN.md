@@ -2,6 +2,8 @@
 
 # slide-deck-skill
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-sagox-slide-deck-skill-a4a2ec17/badge.svg)](https://www.tensorblock.co/mcp/servers/github-sagox-slide-deck-skill-a4a2ec17)
+
 **566 KB 零依赖纯 Rust Agent Skill、CLI、离线 MCP Server 与 WASM 演示文稿工作室：3.09 ms 将 Markdown 编译为单文件 12 套主题 HTML/PDF 幻灯片与 16:9 SVG 预览图。**
 
 <picture>
