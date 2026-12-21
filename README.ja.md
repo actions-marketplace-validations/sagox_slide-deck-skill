@@ -2,6 +2,8 @@
 
 # slide-deck-skill
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-sagox-slide-deck-skill-a4a2ec17/badge.svg)](https://www.tensorblock.co/mcp/servers/github-sagox-slide-deck-skill-a4a2ec17)
+
 **566 KB・外部依存ゼロの純 Rust Agent Skill / CLI / オフライン MCP サーバー / WASM スタジオ：Markdown から 12 テーマ対応の単一ファイル HTML/PDF スライドと 16:9 SVG プレビューを 3.09 ms で生成。**
 
 <picture>
