@@ -154,6 +154,13 @@ slide-deck-skill completion bash
 - **System font stacks only:** Compiled HTML and SVG outputs intentionally avoid external Google Fonts or CDNs so decks open identically offline and behind strict corporate firewalls.
 - **Static chart blocks:** ```` ```chart ```` renders horizontal comparison bar charts; complex multi-series or network diagrams should be embedded as pre-rendered `.svg` assets.
 
+## Related Local-First Tools
+
+- **[readme-visual-skill](https://github.com/sagox/readme-visual-skill)** — Audit READMEs (0–100) and generate adaptive dark/light SVG heroes, zero-DSL stack-icon flows, and benchmark cards
+- **[devpad](https://github.com/sagox/devpad)** — 7.2 MB Go single-binary offline developer workbench (`pbpaste | devpad`, MCP/SSE/JWT inspectors & Go-WASM UI)
+- **[thinkxray](https://github.com/sagox/thinkxray)** — Zero-config X-Ray, `PreToolUse` duplicate-read guard & 30-day salvage for local `~/.claude`, `~/.codex`, and `~/.gemini` sessions
+- **[planpeek](https://github.com/sagox/planpeek)** — Offline SQL migration auditor, `EXPLAIN ANALYZE` flamegraph, visual diff SVG & `CREATE INDEX` advisor
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
