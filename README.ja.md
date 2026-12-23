@@ -37,6 +37,13 @@ curl -fsSL https://raw.githubusercontent.com/sagox/slide-deck-skill/main/install
 
 - GUI ドラッグ＆ドロップ編集や `.pptx` バイナリ出力は非対応です。Markdown を単一のソースとし、HTML5 / PDF / SVG を出力します。
 
+## 関連ローカルファーストツール
+
+- **[readme-visual-skill](https://github.com/sagox/readme-visual-skill)** — 外部依存ゼロの README 視覚監査・明暗対応 SVG バナー/構成図生成ツール
+- **[devpad](https://github.com/sagox/devpad)** — 7.2 MB Go 単一バイナリのオフライン開発ワークベンチ（MCP / SSE / JWT / Go-WASM）
+- **[thinkxray](https://github.com/sagox/thinkxray)** — `~/.claude` / `~/.codex` / `~/.gemini` のトークン浪費監査・重複読み込み防止ガード・退避ツール
+- **[planpeek](https://github.com/sagox/planpeek)** — DB 接続不要の SQL マイグレーション監査・`EXPLAIN ANALYZE` フレームグラフ / Diff ツール
+
 ## ライセンス
 
 MIT — [LICENSE](LICENSE) を参照してください。

@@ -39,6 +39,13 @@ curl -fsSL https://raw.githubusercontent.com/sagox/slide-deck-skill/main/install
 - 不提供拖拽式所见即所得编辑器或 `.pptx` 二进制导出；以 Markdown 为唯一事实源，输出离线 HTML5、16:9 打印 PDF 与 SVG 预览图。
 - 仅使用系统字体栈，不加载任何外部网络字体。
 
+## 相关本地优先工具
+
+- **[readme-visual-skill](https://github.com/sagox/readme-visual-skill)** — 零依赖 README 视觉审计与自适应深浅色 SVG 横幅/架构图生成器
+- **[devpad](https://github.com/sagox/devpad)** — 7.2 MB Go 单文件离线开发工作台（MCP/SSE/Token/JWT 检测与 Go-WASM 界面）
+- **[thinkxray](https://github.com/sagox/thinkxray)** — 零配置 `~/.claude` / `~/.codex` / `~/.gemini` 会话开销审计、防重复读取守卫与归档工具
+- **[planpeek](https://github.com/sagox/planpeek)** — 零数据库凭据 SQL 迁移审计与 `EXPLAIN ANALYZE` 火焰图 / Diff 工具
+
 ## 开源协议
 
 MIT — 详见 [LICENSE](LICENSE)。
